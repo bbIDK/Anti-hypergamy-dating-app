@@ -6,8 +6,8 @@ export function Logo({ size = 28 }: { size?: number }) {
   return (
     <svg width={size * 1.5} height={size} viewBox="0 0 48 32" aria-hidden="true">
       <circle cx="16" cy="16" r="14" fill="var(--brand)" />
-      <circle cx="32" cy="16" r="14" fill="var(--gold)" style={{ mixBlendMode: 'multiply' }} />
-      <path d="M24 4.5a14 14 0 0 1 0 23 14 14 0 0 1 0-23Z" fill="var(--ink-fixed)" opacity=".85" />
+      <circle cx="32" cy="16" r="14" fill="var(--gold)" />
+      <path d="M24 4.5a14 14 0 0 1 0 23 14 14 0 0 1 0-23Z" fill="#A87B12" />
     </svg>
   )
 }
