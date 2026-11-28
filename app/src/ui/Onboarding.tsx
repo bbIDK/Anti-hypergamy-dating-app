@@ -19,7 +19,10 @@ function ageFrom(dob: string) {
 export function Onboarding({ onDone, onExit }: { onDone: (me: Me) => void; onExit: () => void }) {
   const [step, setStep] = useState(0)
   const [name, setName] = useState('')
-  const [dob, setDob] = useState('')
+  const [dd, setDd] = useState('')
+  const [mm, setMm] = useState('')
+  const [yy, setYy] = useState('')
+  const dob = yy.length === 4 && dd && mm ? `${yy}-${mm.padStart(2, '0')}-${dd.padStart(2, '0')}` : ''
   const [gender, setGender] = useState<Gender | null>(null)
   const [seeking, setSeeking] = useState<Seeking | null>(null)
   const [photos, setPhotos] = useState<string[]>([])
@@ -40,10 +43,11 @@ export function Onboarding({ onDone, onExit }: { onDone: (me: Me) => void; onExi
   const videoRef = useRef<HTMLVideoElement>(null)
   const [stream, setStream] = useState<MediaStream | null>(null)
 
-  const age = ageFrom(dob)
+  const validDate = !!dob && +mm >= 1 && +mm <= 12 && +dd >= 1 && +dd <= 31 && new Date(dob).getDate() === +dd
+  const age = validDate ? ageFrom(dob) : dob ? 999 : 0
   const key = STEPS[step]
   const ok = {
-    name: name.trim().length >= 2 && age >= 18,
+    name: name.trim().length >= 2 && age >= 18 && age <= 100,
     who: !!gender && !!seeking,
     photos: photos.length > 0 || useDemo,
     verify: checks >= 3,
@@ -155,11 +159,15 @@ export function Onboarding({ onDone, onExit }: { onDone: (me: Me) => void; onExi
                 First name
                 <input id="ob-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Alex" autoComplete="given-name" maxLength={20} />
               </label>
-              <label className="field" htmlFor="ob-dob">
+              <div className="field" role="group" aria-label="Birthday">
                 Birthday
-                <input id="ob-dob" type="date" value={dob} onChange={(e) => setDob(e.target.value)} max={new Date().toISOString().slice(0, 10)} />
-              </label>
-              {dob && age < 18 && <p className="error">You need to be 18 or over to use LooksMatch.</p>}
+                <div className="dob">
+                  <input id="ob-dd" value={dd} onChange={(e) => setDd(e.target.value.replace(/\D/g, '').slice(0, 2))} placeholder="DD" inputMode="numeric" autoComplete="bday-day" aria-label="Day" />
+                  <input id="ob-mm" value={mm} onChange={(e) => setMm(e.target.value.replace(/\D/g, '').slice(0, 2))} placeholder="MM" inputMode="numeric" autoComplete="bday-month" aria-label="Month" />
+                  <input id="ob-yy" value={yy} onChange={(e) => setYy(e.target.value.replace(/\D/g, '').slice(0, 4))} placeholder="YYYY" inputMode="numeric" autoComplete="bday-year" aria-label="Year" />
+                </div>
+              </div>
+              {dob && (age < 18 || age > 100) && <p className="error">{age > 100 || !validDate ? 'Check that date.' : 'You need to be 18 or over to use LooksMatch.'}</p>}
             </>
           )}
 

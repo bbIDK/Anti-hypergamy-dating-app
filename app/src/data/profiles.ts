@@ -47,11 +47,12 @@ const PROMPTS: Prompt[] = [
 const INTERESTS = ['Climbing', 'Live music', 'Cooking', 'Football', 'Film nights', 'Running', 'Pottery', 'Gaming', 'Hiking', 'Coffee', 'Baking', 'Photography', 'Yoga', 'Board games', 'Travel', 'Vinyl', 'Cycling', 'Stand-up', 'Thrifting', 'Dogs', 'Art galleries', 'Karaoke', 'Wild swimming', 'Books']
 
 const SKIN = ['#F6D7C3', '#EDC2A2', '#D9A47E', '#BD8259', '#96603F', '#6E4530']
-const HAIR_COLORS = ['#1E1622', '#3A2618', '#5B3A21', '#8A5A2B', '#C99A52', '#A8372D', '#2B2B3A']
-const TOPS = ['#2B2440', '#F2EDE4', '#3F6B5C', '#B5462F', '#27496D', '#D9A441', '#70587C', '#1E1E24']
+const HAIR_COLORS = ['#1E1622', '#3A2618', '#5B3A21', '#8A5A2B', '#C99A52', '#A8372D', '#2A2A2A']
+const TOPS = ['#22302B', '#F2EDE4', '#3F6B5C', '#B5462F', '#27496D', '#D9A441', '#7A5A44', '#1E1E24']
+// Flat studio backdrops for the placeholder portraits.
 const BGS: [string, string][] = [
-  ['#FFD7A8', '#F59A6B'], ['#C9BDFB', '#8B6CF0'], ['#BDE5D4', '#5FB59A'], ['#FBC6CF', '#E97E99'],
-  ['#BFDDF7', '#6AA3DB'], ['#F9E3A2', '#EBB94A'], ['#E3D2C0', '#B99676'], ['#D3C7EE', '#F0A9B8'],
+  ['#F3D9B8', '#E9C79E'], ['#CFE3D6', '#B9D6C4'], ['#F2C9BE', '#EBB5A6'], ['#C9DDEB', '#B4CFE2'],
+  ['#F1E1A8', '#EAD48A'], ['#E3D6C6', '#D6C5B0'], ['#D5DAD2', '#C3CBC0'], ['#F0D2C2', '#C9DDEB'],
 ]
 const HAIR_W: HairStyle[] = ['long', 'long', 'bob', 'bun', 'curly', 'long']
 const HAIR_M: HairStyle[] = ['short', 'short', 'buzz', 'curly', 'short', 'buzz']

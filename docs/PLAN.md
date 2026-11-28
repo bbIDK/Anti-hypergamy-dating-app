@@ -32,7 +32,7 @@ Tinder's speed for browsing, Hinge's substance for the profile.
 - **Profile** (Hinge side): photos interleaved with prompt answers and interests, so there is something to reply to.
 - **Verification is mandatory.** Every profile has the tick. This doubles as an anti-bot and anti-catfish feature, which is a selling point on its own.
 - **Tabs:** Discover, Likes, Matches, Profile.
-- **Brand:** iris violet and marigold. The mark is two equal circles meeting.
+- **Brand:** evergreen and gold, flat colour, no gradients. The mark is two equal circles meeting.
 - **Copy rule:** the app never mentions ratings, leagues, tiers or levels. Tagline: "Dating on a level playing field."
 
 ## 4. Face analysis: how to build a good one
