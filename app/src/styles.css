@@ -64,8 +64,8 @@ h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: 
 
 .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 54px; padding: 0 22px; border-radius: 999px; font-weight: 700; font-size: 1.02rem; transition: transform .12s, filter .12s; }
 .btn:active:not(:disabled) { transform: scale(.97); }
-.btn.primary { background: var(--brand); color: var(--on-brand); }
-.btn.light { background: #fff; color: var(--ink-fixed); }
+.btn.primary { background: var(--gold); color: var(--gold-ink); }
+.btn.light { background: var(--gold); color: var(--gold-ink); }
 .btn.gold { background: var(--gold); color: var(--gold-ink); }
 .link { color: var(--brand); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 10px; align-self: center; }
 .link.danger { color: var(--danger); }
